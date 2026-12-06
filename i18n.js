@@ -122,7 +122,7 @@ const T = {
   "pp_hm": "If you write to us",
   "pp_pm": "When you email {email}, we receive your address and your message. We use them only to answer you.<br>Data controller: Katsiaryna Trapachka, developer of Twelve Geese · Email: {email}",
   "pp_hs": "This website",
-  "pp_ps": "twelvegeese.com is a simple static site hosted on GitHub Pages. When you open it, GitHub processes technical data such as your IP address to deliver the pages and keep the service secure, under its own <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">privacy statement</a>. The site loads nothing from other services — fonts and pictures are stored on the site itself — and has no cookies, analytics or ads. The language you choose is remembered only in your browser.",
+  "pp_ps": "twelvegeese.com is a simple static site hosted on GitHub Pages. When you open it, GitHub processes technical data such as your IP address to deliver the pages and keep the service secure, under its own <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">privacy statement</a>. The site loads nothing from other services — fonts and pictures are stored on the site itself — and has no cookies, analytics or ads.",
   "rs_title": "Recipe Saving & Copyright",
   "rs_intro": "Twelve Geese is a personal cookbook — a digital version of the folder where people keep printed recipes, magazine cut-outs and handwritten cards. Here is how saving recipes from elsewhere works.",
   "rs_h1": "Your cookbook is private",
@@ -283,9 +283,7 @@ const T = {
   const mail = `<a href="mailto:${cfg.email}">${cfg.email}</a>`;
 
   function pick() {
-    try { const s = localStorage.getItem("ls-lang"); if (T[s]) return s; } catch (e) {}
-    const n = (navigator.language || "en").slice(0, 2).toLowerCase();
-    return T[n] ? n : (n === "uk" ? "ru" : "en");
+    return "en"; // English only
   }
 
   function apply(lang) {
